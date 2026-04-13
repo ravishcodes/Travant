@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #F5F6FA;
+  margin: 0; padding: 0;
+  overflow: hidden;
+  height: 100vh; width: 100vw;
+}
+
+#root { height: 100vh; width: 100vw; overflow: hidden; }
+
+@layer utilities {
+  .slide-page { @apply absolute inset-0 transition-transform duration-400 ease-in-out; }
+  .btn-primary { @apply bg-green-primary text-white font-semibold py-3 px-6 rounded-xl hover:bg-green-medium active:scale-95 transition-all duration-150 w-full; }
+  .btn-navy { @apply bg-navy text-white font-semibold py-3 px-6 rounded-xl hover:bg-navy-light active:scale-95 transition-all duration-150 w-full; }
+  .btn-outline { @apply border-2 border-green-primary text-green-primary font-semibold py-3 px-6 rounded-xl hover:bg-green-light active:scale-95 transition-all duration-150 w-full; }
+  .input-field { @apply w-full border border-gray-border rounded-xl px-4 py-3 text-sm outline-none focus:border-green-primary focus:ring-2 focus:ring-green-primary/20 transition-all bg-white; }
+  .card { @apply bg-white rounded-2xl shadow-sm border border-gray-border p-5; }
+  .error-text { @apply text-red-500 text-xs mt-1; }
+}
+
+.road-line { animation: roadMove 1.5s linear infinite; }
+@keyframes roadMove { from { transform: translateX(-100%); } to { transform: translateX(200%); } }
+
+.truck-drive { animation: truckAcross 3.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+@keyframes truckAcross {
+  0%   { left: -320px; opacity: 0; }
+  8%   { opacity: 1; }
+  100% { left: 110%; opacity: 1; }
+}
+
+.wheel-spin { animation: spin 0.4s linear infinite; }
+@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+.name-shine {
+  background: linear-gradient(90deg, #33B668 0%, #ffffff 30%, #33B668 60%, #FFD600 80%, #33B668 100%);
+  background-size: 300% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: nameShine 2.5s linear infinite;
+}
+@keyframes nameShine { from { background-position: 0% center; } to { background-position: 300% center; } }
